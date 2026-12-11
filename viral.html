@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIRAL: copy any viral video style with Claude (6 free prompts)</title>
+<meta name="description" content="The exact prompts I used to make Claude copy 6 viral YouTube styles with code, for $0.">
+<meta property="og:title" content="Copy any viral video style with Claude: 6 free prompts">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe6; --bg2:#ece4d6; --ink:#1d1a16; --muted:#6b6257; --gold:#b8892f; --gold2:#d9b25c;
+  --card:rgba(255,255,255,.62); --line:rgba(120,96,60,.18); --code:#1f1c18; --codeink:#efe7da;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:
+  radial-gradient(1200px 600px at 85% -10%,rgba(217,178,92,.22),transparent 60%),
+  radial-gradient(900px 500px at -10% 30%,rgba(255,255,255,.9),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2));min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-weight:700;letter-spacing:.02em;font-size:14px}
+.brand b{color:var(--gold)}
+.pill{font-size:12px;font-weight:600;color:var(--gold);border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;text-decoration:none;backdrop-filter:blur(8px)}
+.hero{padding:34px 0 18px;text-align:center}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.05;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:16px auto 0;max-width:520px;color:var(--muted);font-size:17px}
+.free{margin-top:14px;font-size:13px;color:var(--muted)}
+.free b{color:var(--ink)}
+.panel{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:30px 0 8px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;backdrop-filter:blur(10px);box-shadow:0 10px 30px -18px rgba(80,60,20,.35)}
+.rev .e{font-size:30px;line-height:1}
+.rev .n{font-weight:700;font-size:13px;margin-top:8px}
+.rev .d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.rev.boss{border-color:rgba(184,137,47,.55);background:linear-gradient(180deg,rgba(255,248,232,.85),rgba(255,255,255,.6))}
+section.step{margin:34px 0}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 6px 16px -6px rgba(184,137,47,.7)}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;line-height:1.1}
+.how{color:var(--muted);margin:0 0 14px 46px;font-size:15px}
+.how code{font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(184,137,47,.12);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.box{position:relative;background:var(--code);color:var(--codeink);border-radius:18px;box-shadow:0 20px 50px -25px rgba(30,20,5,.55);overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#3a352e}
+.dots i:first-child{background:#e0a03a}
+.copy{font:600 13px Inter,sans-serif;border:0;cursor:pointer;color:#1d1a16;background:linear-gradient(135deg,var(--gold2),#f0d595);padding:8px 16px;border-radius:99px;transition:transform .15s}
+.copy:active{transform:scale(.96)}
+.copy.ok{background:#7fc28a}
+pre{font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.6;padding:16px 18px 20px;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+pre .ph{color:#f0c46a;font-weight:500}
+.note{display:flex;gap:12px;margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted);backdrop-filter:blur(8px)}
+.note b{color:var(--ink)}
+.result{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.result .bad{color:#b4412f;font-weight:600}
+.result .lbl{color:var(--muted);font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.cta{margin:46px 0 30px;text-align:center;border-radius:24px;padding:34px 22px;background:linear-gradient(160deg,#1f1c18,#2c261e);color:#f4efe6;box-shadow:0 30px 60px -30px rgba(30,20,5,.6)}
+.cta h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;line-height:1.1}
+.cta p{color:#c9bfae;margin:10px auto 20px;max-width:440px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;color:#1d1a16;background:linear-gradient(135deg,var(--gold2),#f0d595);padding:14px 26px;border-radius:99px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 0 34px}
+footer a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:#1d1a16;color:#f4efe6;padding:12px 18px;border-radius:14px;font-size:14px;box-shadow:0 16px 40px -14px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px);text-align:center;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+.toast a{color:var(--gold2);font-weight:600}
+.g{color:var(--gold);font-weight:700}
+.sub a{color:var(--gold)}
+.item{margin:22px 0}.item .t{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.item .t b{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px}.item .t span{color:var(--muted);font-size:14px}
+.copy{font-size:15px;padding:10px 20px}
+@media (max-width:640px){
+  .panel{grid-template-columns:repeat(2,1fr)}
+  .rev.boss{grid-column:span 2}
+  .how{margin-left:0}
+  h2{font-size:24px}
+}
+.shot{width:100%;border-radius:16px;display:block;margin:0 0 12px;box-shadow:0 18px 40px -24px rgba(30,20,5,.6)}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:22px 0;font-size:15px}
+.steps li{margin:6px 0 6px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">REGGIE <b>JUNIOR</b></div>
+    <a class="pill" href="https://www.skool.com/ai-library">AI Library →</a>
+  </div>
+  <header class="hero">
+    <div class="tag">Free · Claude Code prompts</div>
+    <h1>Copy <em>any viral style</em> with Claude</h1>
+    <p class="sub">The exact prompts from my video. Claude studies the channel's top videos and rebuilds the style with code, for $0.</p>
+    <p class="free"><b>Tap Copy</b>, then paste it into Claude Code.</p>
+  </header>
+  <ol class="steps">
+    <li>Open the channel, sort by <b>Popular</b>, download the top 3 or 4 videos into a folder called <b>refs</b>.</li>
+    <li>Copy the prompt for the style below and paste it into Claude Code.</li>
+    <li>Let it make a <b>15 second demo</b> first. Watch it and write fix notes with timestamps.</li>
+    <li>Version 2, then the full video.</li>
+  </ol>
+  <section class="step"><div class="item"><div class="t"><div class="num">1</div><b>Rick&#x27;s Clips</b></div><p class="how" style="margin-left:0">A flat 2D stick figure inside a real, lit 3D world. Made by Claude with code, $0.</p><img class="shot" src="viral/d1-rick.jpg" alt="Rick&#x27;s Clips style, made by Claude" loading="lazy"><div class="box"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><button class="copy" data-t="c0" data-l="Copy prompt">Copy prompt</button></div><pre id="c0">I want you to recreate a video style exactly. The reference videos are in the `refs` folder.
+
+1. Study every reference frame by frame. Make a contact sheet (one frame per second) and a list of every shot with
+   its length. Look at it before you write anything.
+
+2. Write a style bible in plain words: what makes this style different from everything else. Cover:
+   the character design (head, face, body, limbs, outlines), the world (3D or 2D, materials, lighting, shadows,
+   colours), the camera (angles, lens, how it moves), the pacing (how long each shot lasts, how shots change),
+   the captions (font, size, position, how many words), and the sound. Be specific: numbers, not adjectives.
+
+3. List the 5 traits that make it THIS style. If we lose any of them, it is not a copy.
+   For this channel: a flat 2D stick character with a big round white head and a tiny face, living inside a real,
+   lit, textured 3D world; it casts real shadows; the camera always moves; 1-2 word captions in the middle.
+
+4. Build a one-of-one replica with code only: three.js for the 3D world, the character drawn in code, ffmpeg for the
+   final video. No Blender, no paid AI video. Use free CC0 3D models, textures and HDRI skies (Poly Haven).
+   Do not use the channel&#x27;s own characters, art or logo: same style, our own story.
+
+5. Make a 15-second demo first, timed to this voiceover: [paste your line or attach the audio].
+   Then watch your own demo. Write honest fix notes with timestamps, like a picky editor
+   (&quot;0:06 the character floats above the floor&quot;, &quot;0:09 the cut is too hard&quot;).
+
+6. Critique pass: compare your demo side by side with the reference. List what still looks different.
+   Fix the notes, make version 2, and only then make the full video.</pre></div></div><div class="item"><div class="t"><div class="num">2</div><b>Magnates Media</b></div><p class="how" style="margin-left:0">The dark Netflix-documentary business edit. Made by Claude with code, $0.</p><img class="shot" src="viral/d2-magnates.jpg" alt="Magnates Media style, made by Claude" loading="lazy"><div class="box"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><button class="copy" data-t="c1" data-l="Copy prompt">Copy prompt</button></div><pre id="c1">You are going to copy a video style so closely that a fan of the channel could not tell it apart.
+The style: **Magnates Media**, the dark &quot;Netflix documentary&quot; business-history look. My references are in `refs/`.
+
+1. **Study the references frame by frame.** Split each one into shots (PySceneDetect or ffmpeg), make contact
+   sheets, and look at them. Measure the average shot length. Write down what you SEE, not what you expect.
+2. **List every unique trait** in brackets, concretely: [camera], [lighting and grade], [colour palette, hex codes],
+   [textures: grain, scanlines, dust], [how photos move], [how text looks and enters], [maps], [lists and numbers],
+   [transitions], [cut rate], [captions or none], [music and sound effects]. Save it as `STYLE.md`.
+3. **Aim for a one-of-one replica**, not &quot;inspired by&quot;. Every shot in my video should look like it could be cut
+   into theirs.
+4. **Code only.** Build it with Python, ffmpeg or HyperFrames. No Blender, no paid image or video AI.
+   Real people and places only from free-licence photos (Wikimedia Commons); write the credits in `ASSETS.md`.
+   Never use their footage, art or music.
+5. **Make a 15-second demo first**, timed to my voice file and its word timings, before anything longer.
+6. **Critique pass.** Make a contact sheet of your demo, put it next to the reference sheet, and act as a harsh
+   critic: list every place it does not match (&quot;the list looks flat at 0:07&quot;, &quot;the photo is not moving at 0:03&quot;)
+   with the timestamp. Fix all of them, render v2, and compare again.
+7. Tell me honestly what is still different from the original and why.
+
+My line for the demo: &quot;In 1993, three engineers sat down at a Denny&#x27;s in San Jose with forty thousand dollars and
+one idea. Thirty years later, that idea is worth more than most countries. This is how Jensen Huang built NVIDIA.&quot;</pre></div></div><div class="item"><div class="t"><div class="num">3</div><b>Hoodie Guy</b></div><p class="how" style="margin-left:0">Cartoon faces on real animal footage. Made by Claude with code, $0.</p><img class="shot" src="viral/d3-hoodie.jpg" alt="Hoodie Guy style, made by Claude" loading="lazy"><div class="box"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><button class="copy" data-t="c2" data-l="Copy prompt">Copy prompt</button></div><pre id="c2">I want to recreate a viral Shorts style 1 of 1, made only with code on my computer (Python, OpenCV, ffmpeg). No paid
+AI, no editing app.
+
+1. **Study the references frame by frame.** The videos are in `refs/`. Make a shot list of each one (where every cut
+   is) and a contact sheet (one frame every 2 seconds). Look at every frame before you write anything.
+2. **List what makes this style unique.** Be concrete: what is real and what is drawn, how the eyes are drawn (colour,
+   outline thickness, pupil size, eyebrows), how faces react to the words, how things are cut out and pasted, camera
+   moves, how often it cuts, caption font, size, position and how many words at once, the colours, the sounds.
+   Write it to `STYLE.md`.
+3. **Pick free footage.** Use free stock video (Mixkit, Pexels, Wikimedia Commons). Write each file and its licence
+   in `ASSETS.md`. Do not use the channel&#x27;s own videos or art.
+4. **Pin the faces to the animal.** Mark the eyes and mouth on the first frame, then follow them with optical flow
+   so the cartoon eyes move, turn and scale with the animal. Draw the eyes in code, smooth (supersampled).
+5. **Make a 15-second demo first** with my voice line, cut to the exact word times.
+6. **Critique pass.** Watch your demo next to the reference. Write honest fix notes with timestamps
+   (&quot;0:02 the glass leaves a ghost on the table&quot;, &quot;eyes too small next to the reference&quot;). Fix them and make v2.
+   Tell me what is still different from the original, and why it would still work.</pre></div></div><div class="item"><div class="t"><div class="num">4</div><b>&quot;In this town&quot; stories</b></div><p class="how" style="margin-left:0">Blocky game characters, a strange rule, a gut-punch ending. Made by Claude with code, $0.</p><img class="shot" src="viral/d4-roblox.jpg" alt="&quot;In this town&quot; stories style, made by Claude" loading="lazy"><div class="box"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><button class="copy" data-t="c3" data-l="Copy prompt">Copy prompt</button></div><pre id="c3">I want to recreate a viral Shorts style 1 of 1, made only with code (three.js, rendered frame by frame to MP4).
+No game, no Blender, no paid AI. Do not copy any game&#x27;s logo, name, characters or assets: build everything yourself.
+
+1. **Study the references frame by frame.** They are in `refs/`. Make a shot list (every cut) and a contact sheet.
+   Look at every frame before you write code.
+2. **List what makes this style unique.** Be concrete: body parts and proportions of the characters, how the faces
+   are drawn and when they change, colours and materials, the lighting, the sets, camera distance and moves, how long
+   each shot lasts, the caption font, size, position and how many words at once, the sound. Write it to `STYLE.md`.
+3. **Build the pieces.** Blocky characters from 6 boxes with pivots at shoulders and hips, faces as 2D textures you
+   draw (happy, sad, talking), simple sets from boxes, soft sunlight and shadows, a speech bubble.
+4. **Make a 15-second demo first** with my voice line. Cut on the exact word times. One character per shot, slow push-in.
+5. **Critique pass.** Put your demo next to the reference. Write fix notes with timestamps (&quot;0:03 the camera is
+   behind the kid&#x27;s head&quot;, &quot;captions too heavy&quot;), fix them, make v2. Then tell me honestly what is still different
+   and why it would still work.</pre></div></div><div class="item"><div class="t"><div class="num">5</div><b>Crayon Capital</b></div><p class="how" style="margin-left:0">Clean cartoon business explainers. Made by Claude with code, $0.</p><img class="shot" src="viral/d5-crayon.jpg" alt="Crayon Capital style, made by Claude" loading="lazy"><div class="box"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><button class="copy" data-t="c4" data-l="Copy prompt">Copy prompt</button></div><pre id="c4">You are going to copy a video style so closely that a fan of the channel could not tell it apart.
+The style: **Crayon Capital**, the &quot;Explained Like You&#x27;re 5&quot; cartoon business explainer. My references are in `refs/`.
+
+1. **Study the references frame by frame.** Split each one into shots, make contact sheets, and open a few frames
+   at full size. Measure the average shot length. Describe what you SEE, not what you expect a &quot;stickman video&quot;
+   to look like (hint: look closely at the heads, the outlines and the shading).
+2. **List every unique trait** in brackets: [character design: head, face, body, limbs], [line weight],
+   [colour palette, hex codes], [shading], [backgrounds], [props and the writing on them], [speech bubbles],
+   [title cards], [numbers and charts], [camera moves], [transitions], [cut rate], [captions or none],
+   [music and sound effects]. Save it as `STYLE.md`.
+3. **Aim for a one-of-one replica**, not &quot;inspired by&quot;. Every frame should look like it was cut from their video.
+4. **Code only.** Draw everything as SVG or canvas shapes (HyperFrames or Remotion are fine). No paid image or
+   video AI, no Blender. Never copy their drawings, characters or music.
+5. **Make a 15-second demo first**, timed to my voice file and its word timings.
+6. **Critique pass.** Put a contact sheet of your demo next to the reference sheet and be a harsh critic:
+   list each mismatch with its timestamp (&quot;the hot dog has no outline at 0:02&quot;, &quot;lines are thinner than theirs&quot;).
+   Fix them all, render v2, compare again.
+7. Tell me honestly what is still different from the original and why.
+
+My line for the demo: &quot;Costco has sold its hot dog and soda for a dollar fifty since 1985. With inflation, it
+should cost about four fifty. So why won&#x27;t they raise it? Because the hot dog isn&#x27;t the product. You are.&quot;</pre></div></div><div class="item"><div class="t"><div class="num">6</div><b>Zack D Films</b></div><p class="how" style="margin-left:0">Realistic 3D people in danger, with the inside view. Made by Claude with code, $0.</p><img class="shot" src="viral/d6-zackd.jpg" alt="Zack D Films style, made by Claude" loading="lazy"><div class="box"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><button class="copy" data-t="c5" data-l="Copy prompt">Copy prompt</button></div><pre id="c5">I want you to recreate a video style exactly. The reference videos are in the `refs` folder.
+
+1. Study every reference frame by frame. Make a contact sheet (one frame per second) and a list of every shot with
+   its length. Look at it before you write anything.
+
+2. Write a style bible in plain words: what makes this style different from everything else. Cover:
+   the character (body, face, clothes, how it moves), the world (materials, lighting, colour), the camera (angles,
+   lens, motion blur, depth of field), the pacing (how often the angle changes), the captions (font, size,
+   position, words at a time) and the sound. Be specific: numbers, not adjectives.
+
+3. List the 5 traits that make it THIS style. If we lose any of them, it is not a copy.
+   For this channel: a realistic rigged human, extreme camera angles, a new angle about every second,
+   an x-ray or cut-away view that explains what happens inside, 1-3 word white captions with a soft shadow.
+
+4. Build a one-of-one replica with code only: three.js, ffmpeg. No Blender, no paid AI video.
+   For the person, use a free PRE-RIGGED character that already has animations (for example the Microsoft
+   Rocketbox avatars, MIT licence, or Quaternius CC0 characters). For the world, use free CC0 models, textures and
+   HDRI skies (Poly Haven). Do not use the channel&#x27;s own characters or logo: same style, our own story.
+
+5. Make a 10-15 second demo first, timed to this voiceover: [paste your line or attach the audio].
+   Then watch your own demo. Write honest fix notes with timestamps, like a picky editor
+   (&quot;0:06 his face doesn&#x27;t react&quot;, &quot;0:07 the umbrella goes through his arm&quot;).
+
+6. Critique pass: compare your demo side by side with the reference. List what still looks different.
+   Fix the notes, make version 2, and only then make the full video.</pre></div></div></section>
+  <div class="note"><div>🎨</div><div><b>Want 164 more styles, ready to paste?</b> Thermal camera, blueprint, 80s anime, ukiyo-e and more: <a class="g" href="styles">the free styles page</a>.</div></div>
+  <div class="note"><div>🎬</div><div><b>The Zelva cartoon style</b> needs an AI video model, not just code. My skill for it, <b>Zelva Cartoon Studio</b>, is in the <a class="g" href="https://www.skool.com/ai-library">AI Library</a>.</div></div>
+  <section class="cta">
+    <h3>Want more tools like this?</h3>
+    <p>Every prompt, skill and tool I make goes into the AI Library, free, with step-by-step guides.</p>
+    <a class="btn" href="https://www.skool.com/ai-library">Join the AI Library</a>
+  </section>
+  <footer>Made by <a href="https://www.instagram.com/itsreggiejr_">@itsreggiejr_</a> · Styles studied from public videos; every demo is our own, made with code.</footer>
+</div>
+<div class="toast" id="toast">Copied ✓ Now paste it into Claude Code. More like this in the <a href="https://www.skool.com/ai-library">AI Library</a></div>
+<script>
+const toast=document.getElementById('toast');let tt;
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const txt=document.getElementById(b.dataset.t).innerText;
+  try{await navigator.clipboard.writeText(txt)}catch(e){
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+  b.textContent='Copied ✓';b.classList.add('ok');
+  setTimeout(()=>{b.textContent=b.dataset.l;b.classList.remove('ok')},2200);
+  toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3800);
+}));
+</script>
+</body>
+</html>
